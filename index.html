@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#2 HTTP Server — Advanced | TOUSI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="HTTP Server logo"><rect x="4" y="10" width="56" height="44" rx="8" fill="#171d21" stroke="#c8f169" stroke-width="3"/><path d="M14 24h20M14 34h30M14 44h14" stroke="#e8eef0" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="24" r="4" fill="#ffb454"/><path d="M44 40l6 6-6 6" fill="none" stroke="#c8f169" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1>#2 <span>HTTP Server</span></h1><p class="sub">Real request parser, router and middleware pipeline — simulated in your browser. No port is opened.</p></div>
+<div class="badge">ADVANCED</div>
+</header>
+<main>
+<section class="card">
+<h2>1 · Send a request</h2>
+<div class="presets" id="presets" aria-label="Preset requests"></div>
+<label for="raw">Raw HTTP request (editable)</label>
+<textarea id="raw" spellcheck="false" aria-label="Raw HTTP request"></textarea>
+<div class="err" id="errBox" role="alert"></div>
+<div class="row" style="margin-top:12px">
+<button id="sendBtn" type="button">Send request</button>
+<button id="clearBtn" class="ghost" type="button">Clear log</button>
+<button id="resetBtn" class="ghost" type="button">Reset data</button>
+</div>
+<h3>Quick builder</h3>
+<div class="row">
+<select id="bMethod" aria-label="Method" style="width:110px"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option><option>PATCH</option></select>
+<input id="bPath" value="/users" aria-label="Path" style="flex:1;min-width:140px">
+<button id="buildBtn" class="ghost" type="button">Build raw</button>
+</div>
+<p class="note" style="margin-top:10px">Auth token for protected writes: <code>demo-token</code> — send header <code>Authorization: Bearer demo-token</code>.</p>
+</section>
+
+<section class="card">
+<h2>2 · Response</h2>
+<div class="row"><span class="status" id="respStatus">—</span><span class="note" id="respMeta">Send a request to see the full response.</span></div>
+<h3>Raw response</h3><pre id="respRaw">Waiting…</pre>
+<h3>Parsed request</h3><pre id="parsed">—</pre>
+<h3>Pipeline trace</h3><pre id="trace">—</pre>
+</section>
+
+<section class="card">
+<h2>Middleware chain</h2>
+<div class="switch"><div><strong>Logging</strong><p>Records method, path, status and time into the request log.</p></div><input type="checkbox" id="mwLog" checked aria-label="Logging middleware"></div>
+<div class="switch"><div><strong>Auth</strong><p>POST / PUT / DELETE on /users require the Bearer token. Missing or wrong token returns 401.</p></div><input type="checkbox" id="mwAuth" checked aria-label="Auth middleware"></div>
+<div class="switch"><div><strong>CORS</strong><p>Adds Access-Control headers and answers OPTIONS preflight with 204.</p></div><input type="checkbox" id="mwCors" checked aria-label="CORS middleware"></div>
+<h3>Routes (router table)</h3><div id="routes"></div>
+</section>
+
+<section class="card">
+<h2>Server stats</h2>
+<div class="stats">
+<div class="stat"><b id="stTotal">0</b><span>Requests</span></div>
+<div class="stat"><b id="st2">0</b><span>2xx</span></div>
+<div class="stat"><b id="st4">0</b><span>4xx</span></div>
+<div class="stat"><b id="st5">0</b><span>5xx</span></div>
+</div>
+<h3>Users store (persisted in localStorage)</h3>
+<div id="usersBox"></div>
+</section>
+
+<section class="card wide">
+<h2>Request log</h2>
+<div style="overflow:auto"><table><thead><tr><th>#</th><th>Time</th><th>Method</th><th>Path</th><th>Status</th><th>ms</th><th>Note</th></tr></thead><tbody id="logBody"><tr><td colspan="7" class="note">No requests yet.</td></tr></tbody></table></div>
+</section>
+</main>
+<footer><span>TOUSI Advanced · Project #2</span><span>Built by MITHAIGHAR TOUFIQ</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
