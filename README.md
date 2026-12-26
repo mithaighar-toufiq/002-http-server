@@ -1,3 +1,42 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050807,50:0a2e22,100:2dffb3&height=220&section=header&text=2%20HTTP%20SERVER%20%E2%80%94%20ADVANCED&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=HTTP%20server%20simulator%20with%20router%20and%20middleware&descAlignY=60&descSize=16" width="100%"/>
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2200&pause=600&color=2DFFB3&center=true&vCenter=true&width=760&lines=Middleware%20chain%20with%20toggles;Logging%20%E2%80%94%20records%20every%20request%20into%20the%20log%20table%20%28persiste;Auth%20%E2%80%94%20POST%2FPUT%2FDELETE%20on%20%2Fusers%20require%20Authorization%3A%20Bear)](https://github.com/mithaighar-toufiq/002-http-server)
+
+![Language](https://img.shields.io/badge/Web-2dffb3?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/mithaighar-toufiq/002-http-server?style=for-the-badge&color=ffd700)
+![Built by](https://img.shields.io/badge/Built%20by-MITHAIGHAR%20TOUFIQ-black?style=for-the-badge)
+
+</div>
+
+---
+
+HTTP server simulator with router and middleware
+
+## Features
+
+| Feature | Details |
+|---|---|
+| **Feature** | Middleware chain with toggles |
+| **Feature** | Logging — records every request into the log table (persisted). |
+| **Feature** | Auth — POST/PUT/DELETE on /users require Authorization: Bearer demo-token, otherwise 401 + WWW-Authenticate. |
+| **Feature** | CORS — adds Access-Control-Allow-Origin and answers OPTIONS preflight with 204. |
+| **Feature** | Stats and log — total / 2xx / 4xx / 5xx counters and a request log table. Users, log and middleware settings persist in localStorage only. |
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[User] --> B[2 HTTP Server — Advanced]
+    B --> C[Core Features]
+    C --> D[Result]
+```
+
+---
+
+## Project Details
+
 # #2 HTTP Server — Advanced
 
 An in-browser HTTP server **simulator** with a real request parser, router and middleware chain. You type (or pick) a raw HTTP request, and the page runs it through the same pipeline a real server would: parse -> middleware -> route -> handler -> response, with a full trace of every step.
@@ -97,3 +136,15 @@ Vanilla HTML/CSS/JavaScript. No frameworks, no build step, no network calls. Dat
 - Response time is the in-page handler time (sub-millisecond, shown as at least 1 ms), not network latency.
 
 Built by MITHAIGHAR TOUFIQ
+
+---
+
+<div align="center">
+
+### Built by MITHAIGHAR TOUFIQ
+
+Founder, TOUSI — Agentic AI Ecosystem
+
+[GitHub](https://github.com/mithaighar-toufiq) · [X](https://x.com/Toufiq_ts)
+
+</div>
